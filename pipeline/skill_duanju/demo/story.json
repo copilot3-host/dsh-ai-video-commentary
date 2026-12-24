@@ -1,0 +1,42 @@
+{
+  "drama": {
+    "title": "替身新娘",
+    "episodes": 62,
+    "episode_seconds": 90,
+    "genre": {
+      "primary": "逆袭",
+      "secondary": ["追妻火葬场", "家庭伦理"],
+      "scores": { "甜宠": 1, "逆袭": 5, "虐心": 4, "悬疑": 2, "家庭": 4, "沙雕": 2 }
+    },
+    "hook_beat": "b01",
+    "hook_note": "第一集开头婆婆逼跪，是全剧最狗血的一段，适合作片头"
+  },
+  "characters": [
+    { "id": "c1", "name": "林知夏", "aliases": ["知夏"], "role": "女主", "identity": "顾家养女；林氏资本继承人" },
+    { "id": "c2", "name": "顾言琛", "aliases": ["言琛"], "role": "男主", "identity": "顾氏总裁" },
+    { "id": "c3", "name": "顾母", "aliases": ["婆婆"], "role": "反派", "identity": "顾言琛母亲" },
+    { "id": "c4", "name": "保姆", "aliases": [], "role": "配角", "identity": "顾家保姆" }
+  ],
+  "relations": [
+    { "a": "c1", "b": "c2", "type": "夫妻", "note": "三年婚姻，她被视为白月光替身" },
+    { "a": "c2", "b": "c3", "type": "母子", "note": "顾母掌控家中话语权" },
+    { "a": "c1", "b": "c3", "type": "婆媳", "note": "长期压制与被压制" }
+  ],
+  "beats": [
+    { "id": "b01", "episode": 1, "start": "00:00:05", "end": "00:00:31", "title": "婆婆逼跪擦地", "who": ["c1", "c3"], "what": "婆婆当众让女主跪下擦地，说这个家没她的位置", "line": "这个家，没你的位置", "emotion": "憋屈", "type": "冲突", "importance": 5 },
+    { "id": "b02", "episode": 1, "start": "00:00:32", "end": "00:00:46", "title": "擦完叠抹布", "who": ["c1"], "what": "她擦完地，把抹布叠好放在桌上", "line": "", "emotion": "克制", "type": "动作", "importance": 3 },
+    { "id": "b03", "episode": 1, "start": "00:01:02", "end": "00:01:16", "title": "顾言琛质问", "who": ["c2", "c1"], "what": "顾言琛问她还要闹到什么时候", "line": "你要闹到什么时候", "emotion": "冷漠", "type": "对话", "importance": 3 },
+    { "id": "b04", "episode": 1, "start": "00:01:17", "end": "00:01:34", "title": "递上离婚协议", "who": ["c1", "c2"], "what": "她把签好的离婚协议递过去", "line": "离婚协议我签好了", "emotion": "平静", "type": "转折", "importance": 4 },
+    { "id": "b05", "episode": 1, "start": "00:01:35", "end": "00:01:50", "title": "全家哄笑", "who": ["c2", "c3"], "what": "全家愣了三秒后笑出来，说早该走了", "line": "净身出户？行啊", "emotion": "轻蔑", "type": "冲突", "importance": 3 },
+    { "id": "b06", "episode": 1, "start": "00:01:51", "end": "00:02:08", "title": "净身出户", "who": ["c1"], "what": "她点头答应净身出户，一分不要", "line": "净身出户，一分不要", "emotion": "决绝", "type": "转折", "importance": 4 },
+    { "id": "b07", "episode": 2, "start": "00:00:18", "end": "00:00:40", "title": "八个亿注资", "who": ["c2"], "what": "顾氏三年前那笔八个亿的注资，明天到账", "line": "八个亿，明天到账", "emotion": "不安", "type": "信息", "importance": 5 },
+    { "id": "b08", "episode": 2, "start": "00:00:41", "end": "00:00:58", "title": "汇款方林氏", "who": ["c2"], "what": "汇款方是林氏资本", "line": "林氏资本", "emotion": "震惊", "type": "反转", "importance": 5 },
+    { "id": "b09", "episode": 2, "start": "00:00:59", "end": "00:01:12", "title": "签字人姓林", "who": ["c2", "c1"], "what": "那笔钱的签字人，姓林", "line": "签字人姓林", "emotion": "震动", "type": "反转", "importance": 5 },
+    { "id": "b10", "episode": 2, "start": "00:01:13", "end": "00:01:29", "title": "这地擦得差不多了", "who": ["c1"], "what": "她说完，把抹布放下，说这地擦得差不多了", "line": "这地，我擦得差不多了", "emotion": "反击", "type": "爽点", "importance": 5 },
+    { "id": "b11", "episode": 2, "start": "00:01:30", "end": "00:01:42", "title": "这栋楼归我管", "who": ["c1"], "what": "她说从明天起这栋楼归她管", "line": "这栋楼，归我管", "emotion": "爽", "type": "爽点", "importance": 5 },
+    { "id": "b12", "episode": 2, "start": "00:01:43", "end": "00:01:58", "title": "婆婆脸白", "who": ["c3", "c1"], "what": "婆婆脸白了，问她什么意思", "line": "你什么意思", "emotion": "慌", "type": "反应", "importance": 4 },
+    { "id": "b13", "episode": 2, "start": "00:01:59", "end": "00:02:14", "title": "轮到你问了", "who": ["c1"], "what": "她说意思就是自己忍了三年，现在轮到他们了", "line": "现在，轮到你们了", "emotion": "解气", "type": "爽点", "importance": 4 },
+    { "id": "b14", "episode": 2, "start": "00:02:15", "end": "00:02:24", "title": "保姆说完了", "who": ["c4"], "what": "保姆在旁边小声说了句完了", "line": "完了", "emotion": "错愕", "type": "反应", "importance": 3 },
+    { "id": "b15", "episode": 3, "start": "00:00:08", "end": "00:00:26", "title": "房产证也在我包里", "who": ["c1", "c3"], "what": "她补充说，你们住的房子房产证也在她包里", "line": "房产证，也在我包里", "emotion": "痛快", "type": "爽点", "importance": 4 }
+  ]
+}

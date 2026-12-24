@@ -1,0 +1,59 @@
+{
+  "name": "dsh-ai-video-commentary",
+  "version": "0.3.0",
+  "private": true,
+  "description": "AI 智能视频解说与原片精剪工作台，可独立启动或接入 DSH，模型由用户配置",
+  "type": "module",
+  "main": "dsh/index.js",
+  "exports": {
+    ".": "./dsh/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh",
+    "lib",
+    "dist",
+    "pipeline",
+    "bin",
+    "assets",
+    "cordis.patch.yml",
+    "dsh-narrato-ai/scripts/asr-service.py",
+    "douyin-publisher/*.py",
+    "scripts/start.mjs",
+    "start.cmd",
+    "config.example.json",
+    "requirements.txt",
+    "requirements-publish.txt",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/*.log",
+    "!**/*.bak*",
+    "!**/.publish-tmp/**",
+    "!**/data/**",
+    "!**/out/**"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "fetch:ffmpeg": "node scripts/fetch-ffmpeg.mjs",
+    "fetch:whisper": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/fetch-whisper-model.ps1",
+    "check": "node --check dsh/index.js && node --check lib/client.js",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "start": "node scripts/start.mjs",
+    "test": "node --test tests/public-release.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# dsh-ai-video-commentary bundle layer.
+# The Host half registers /api/ai-video/* routes; the Client half registers a
+# workbench panel that embeds the SPA. Settings live inside the SPA's own UI,
+# so this plugin declares no Config schema.
+- insert:
+    - id: ai-video-commentary
+      name: dsh-ai-video-commentary

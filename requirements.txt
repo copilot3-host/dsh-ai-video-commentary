@@ -1,0 +1,35 @@
+# AI Video Commentary - runtime dependencies for pipeline/
+#
+# Install (either):
+#   pip install -r requirements.txt
+#   powershell -ExecutionPolicy Bypass -File scripts/setup-python.ps1   # installs into .pipeline-deps
+#
+# The Host half does not create a venv: it prepends .pipeline-deps to PYTHONPATH
+# (see pipelineEnv in dsh/index.js).
+#
+# NOTE: keep this file pure ASCII. pip reads it with the system locale codec
+# (GBK on Chinese Windows) unless a BOM/coding declaration is present, so
+# non-ASCII comments break `pip install -r requirements.txt`.
+#
+# Only direct dependencies are listed; ctranslate2 / onnxruntime / huggingface_hub
+# / tokenizers are pulled in by faster-whisper and rapidocr-onnxruntime.
+
+numpy>=1.24
+
+# PyAV: frame grab / remux in runner.py. faster-whisper 1.x calls
+# av.open(metadata_errors=...), which PyAV 19 removed, so cap the major version.
+av>=12,<19
+
+# Local ASR (CPU int8) - stage 1 of the six-step workflow.
+faster-whisper>=1.0
+
+# TTS, 12 voices - the tts stage of the one-click render.
+edge-tts>=7.0
+
+# Local OCR fallback for in-frame text when the vision provider refuses frames.
+rapidocr-onnxruntime>=1.4,<2
+
+# Pin ORT below 1.20: onnxruntime 1.31 / 1.32 die with an access violation
+# (0xC0000005) at import time on this Windows + Anaconda Python 3.11.5 combo and
+# take rapidocr-onnxruntime down with them. 1.19.2 imports and runs here.
+onnxruntime>=1.17,<1.20

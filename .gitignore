@@ -1,0 +1,77 @@
+# ---- 依赖与构建缓存 ----
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pip-install.log
+pip-build-tracker-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+
+# ---- 本地运行产物 / 临时目录 ----
+.tmp/
+.publish-tmp/
+.review-runs/
+.pipeline-deps/
+.pipeline-deps.new/
+.pipeline-deps.bak-*/
+.tts-regen/
+.review-root
+*.log
+*.tmp
+*.temp
+
+# ---- 编辑器 / 补丁备份 ----
+*.bak
+*.bak-*
+*.bak[0-9]*
+*.orig
+*.rej
+.DS_Store
+Thumbs.db
+
+# ---- 由脚本下载的二进制（scripts/fetch-ffmpeg.mjs 可重新拉取） ----
+bin/
+*.exe
+
+# ---- 内嵌曲库（版权音频，本地放置，不入库） ----
+assets/bgm/*.mp3
+assets/bgm/*.wav
+assets/bgm/*.m4a
+
+# ---- 运行时数据目录（~/Documents/DSH AI视频解说）镜像，若误置于此处 ----
+data/
+output/
+.models/
+.thumbs/
+.preview/
+
+# 本机配置、登录与运行产物
+config.local.json
+ai-video-config*.json*
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.session
+*.sqlite*
+*.pid
+*.cookies*
+cookies*.json
+storageState*.json
+*storage-state*.json
+backups/
+logs/
+douyin-publisher/out/
+browser-profiles/
+playwright-report/
+test-results/
+/review/
+/publish/
+/fanqie/
+/recut/
+/tasks.json
+/learning.json

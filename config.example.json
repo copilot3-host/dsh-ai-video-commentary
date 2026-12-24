@@ -1,0 +1,9 @@
+{
+  "gateway": "",
+  "gatewayKey": "",
+  "visionModel": "",
+  "plotModel": "",
+  "copyModel": "",
+  "allowLocalCli": false,
+  "asrUrl": "http://127.0.0.1:7860"
+}

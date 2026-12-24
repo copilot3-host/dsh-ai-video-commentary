@@ -1,0 +1,138 @@
+/* DUAN-43 原片精剪 · 精简核心版样式（浅蓝白方案 A，局部隔离） */
+.rc-page { display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px; }
+.rc-card { padding: 16px 18px; }
+.rc-card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.rc-card-title .subtle { font-size: 12px; color: var(--muted); font-weight: 400; }
+.rc-frow { align-items: center; }
+.rc-frow > label { min-width: 120px; color: var(--text-2); font-weight: 600; font-size: 13px; }
+.rc-control { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; flex-wrap: wrap; }
+.rc-source { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
+.rc-tabs { display: inline-flex; gap: 6px; background: var(--panel-3); padding: 3px; border-radius: 10px; width: fit-content; flex-wrap: wrap; }
+.rc-tab { border: 0; background: transparent; padding: 5px 14px; border-radius: 8px; color: var(--text-2); font-size: 13px; cursor: pointer; }
+.rc-tab:disabled { opacity: .5; cursor: not-allowed; }
+.rc-tab.active { background: #fff; color: var(--accent); font-weight: 700; box-shadow: 0 1px 4px rgba(23, 62, 130, .12); }
+.rc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rc-group-label { font-size: 13px; color: var(--text); font-weight: 600; }
+.rc-select { min-width: 220px; max-width: 480px; }
+.rc-input { flex: 1; min-width: 240px; }
+.rc-sublabel { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+/* 精剪节奏三档卡片 */
+.rc-section-title { margin: 12px 0 6px; font-size: 13px; font-weight: 700; color: var(--text); border-left: 3px solid var(--accent); padding-left: 8px; }
+.rc-presets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+.rc-preset { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 11px; background: #fff; color: var(--text); cursor: pointer; }
+.rc-preset:disabled { opacity: .6; cursor: not-allowed; }
+.rc-preset strong { font-size: 13.5px; color: var(--text); }
+.rc-preset span { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.rc-preset.active { border-color: var(--accent); background: var(--blue-soft); box-shadow: 0 0 0 2px var(--blue-ring); }
+.rc-preset.active strong { color: var(--blue-2); }
+.rc-tuned-hint { display: block; margin-top: 6px; }
+
+/* 3 个开关（简洁两列/一行自适应） */
+.rc-switches { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 4px 16px; align-items: center; margin: 8px 0 4px; }
+.rc-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); padding: 4px 0; cursor: pointer; line-height: 1.45; }
+.rc-check input[type="checkbox"] { margin: 0; accent-color: var(--accent); flex-shrink: 0; }
+.rc-keep-original { background: var(--panel-2); border: 1px dashed var(--line-2); border-radius: 10px; padding: 7px 10px; }
+
+.rc-range { flex: 1; max-width: 420px; display: flex; align-items: center; gap: 10px; }
+.rc-range input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+.rangeval { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); min-width: 46px; text-align: right; }
+
+.rc-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line-2); background: #fff; color: var(--text-2); }
+.rc-chip.soft { background: var(--blue-soft); border-color: var(--blue-soft-hover); color: var(--blue-2); }
+.rc-chip.protect { background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+.rc-chip.restore { background: var(--gold-bg); border-color: var(--gold-line); color: var(--gold-2); }
+.rc-x { border: 0; background: transparent; color: inherit; font-size: 14px; line-height: 1; padding: 0 1px; cursor: pointer; }
+
+.rc-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.rc-actions-inline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rc-dirty { font-size: 12px; color: var(--gold-2); background: var(--gold-bg); border: 1px solid var(--gold-line); border-radius: 8px; padding: 3px 8px; }
+.rc-error { margin-top: 8px; color: var(--red); background: var(--red-bg); border: 1px solid var(--red-line); border-radius: 9px; padding: 7px 10px; font-size: 13px; }
+
+/* 时长与加速核验条：原片 → 剧情去重 → 留白压缩 → 倍速节省 → 实测成片 */
+.rc-verify-bar { display: flex; align-items: stretch; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.rc-verify-step { flex: 1 1 130px; min-width: 120px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.rc-verify-step.highlight { background: var(--blue-soft); border-color: var(--blue-soft-hover); }
+.rc-verify-label { font-size: 11.5px; color: var(--muted); }
+.rc-verify-step strong { font-size: 18px; color: var(--text); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.rc-verify-step.highlight strong { color: var(--blue-2); }
+.rc-verify-step em { font-style: normal; font-size: 11px; color: var(--muted); }
+.rc-verify-arrow { align-self: center; color: var(--muted); font-weight: 700; }
+.rc-verify-meta { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 12px; color: var(--text-2); }
+.rc-verify-voice { color: var(--muted); }
+
+.rc-zero-note { margin-top: 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 11px; border-radius: 10px; background: var(--green-bg); border: 1px solid var(--green-line); color: var(--green); font-size: 13px; line-height: 1.5; }
+.rc-cut-note { margin-top: 8px; padding: 7px 11px; border-radius: 10px; background: var(--blue-soft); border: 1px solid var(--blue-soft-hover); color: var(--blue-2); font-size: 12.5px; line-height: 1.5; }
+
+/* 零删减 / 低删减醒目警示 */
+.rc-lowcut-alert { margin-top: 10px; padding: 11px 13px; border-radius: 11px; background: var(--red-bg, #fef2f2); border: 2px solid var(--red-line, #fca5a5); color: var(--red, #b91c1c); font-size: 13px; line-height: 1.55; }
+.rc-lowcut-alert > b { display: block; font-size: 13.5px; }
+.rc-lowcut-sub { margin-top: 6px; font-weight: 600; color: var(--text); font-size: 12.5px; }
+.rc-blocker-list { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); font-size: 12.5px; }
+.rc-lowcut-hint { margin-top: 4px; color: var(--text-2); font-size: 12.5px; }
+
+/* 节奏体检条 */
+.rc-pacing { margin-top: 8px; padding: 8px 11px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 12px; color: var(--text-2); }
+.rc-pacing-badge { padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; border: 1px solid var(--line-2); }
+.rc-pacing-badge.ok { background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+.rc-pacing-badge.mid { background: var(--blue-soft); border-color: var(--blue-soft-hover); color: var(--blue-2); }
+.rc-pacing-badge.slow { background: var(--gold-bg); border-color: var(--gold-line); color: var(--gold-2); }
+.rc-pacing-item { color: var(--text); }
+.rc-pacing-tips { flex-basis: 100%; width: 100%; color: var(--gold-2); line-height: 1.45; margin-top: 2px; }
+
+/* 折叠明细（默认收起） */
+.rc-fold { padding: 0; overflow: hidden; }
+.rc-fold > summary { cursor: pointer; list-style: none; padding: 12px 18px; font-size: 13.5px; font-weight: 600; color: var(--text); background: var(--panel-2); user-select: none; display: flex; align-items: center; justify-content: space-between; }
+.rc-fold > summary::-webkit-details-marker { display: none; }
+.rc-fold > summary::after { content: "展开 ▾"; font-size: 12px; font-weight: 400; color: var(--muted); }
+.rc-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.rc-fold[open] > summary::after { content: "收起 ▴"; }
+.rc-fold > .rc-table-wrap, .rc-fold > .rc-guard-list, .rc-fold > .rc-subcard, .rc-fold > .hint { margin: 12px 16px 14px; }
+
+/* 表格与已恢复 */
+.rc-btnline { margin-top: 8px; }
+.rc-table-wrap { overflow: auto; max-height: 320px; border: 1px solid var(--line); border-radius: 10px; }
+.rc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.rc-table th { position: sticky; top: 0; background: var(--panel-2); color: var(--text-2); text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); white-space: nowrap; z-index: 1; }
+.rc-table td { padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: middle; color: var(--text); white-space: nowrap; }
+.rc-table tr:last-child td { border-bottom: 0; }
+.rc-table td.rc-reason { white-space: normal; min-width: 180px; color: var(--text-2); line-height: 1.45; }
+.rc-op-cell { gap: 6px; flex-wrap: nowrap; }
+.rc-restored { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rc-restored .rc-sublabel { margin: 0 4px 0 0; }
+.rc-subcard { background: var(--panel-2); border: 1px dashed var(--line-2); border-radius: 11px; padding: 8px 12px 10px; }
+.rc-guard-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow: auto; }
+.rc-guard-item { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: var(--text-2); line-height: 1.45; }
+.rc-warn { margin-top: 10px; background: var(--gold-bg); border: 1px solid var(--gold-line); color: var(--gold-2); border-radius: 10px; padding: 8px 11px; font-size: 12.5px; line-height: 1.55; }
+
+/* 预览与成片卡 / 步骤4 */
+.rc-video-wrap { display: flex; justify-content: center; background: #0b1220; border-radius: 12px; padding: 10px; margin-top: 4px; }
+.rc-video { max-height: 520px; width: auto; max-width: 100%; border-radius: 8px; }
+.rc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 9px; font-size: 12.5px; color: var(--text-2); }
+.rc-outpath { margin-top: 8px; font-size: 12.5px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; word-break: break-all; }
+.rc-files { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.rc-confirm { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.rc-preview-card, .rc-result-card { border-color: var(--blue-soft-hover); }
+.rc-preview-page { max-width: 1280px; margin: 0 auto; }
+.rc-prev-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; }
+.rc-prev-headtext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.rc-prev-title { margin: 0; font-size: 18px; color: var(--text); }
+.rc-prev-sub { font-size: 12.5px; color: var(--muted); }
+.rc-prev-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rc-prev-updated { font-size: 12px; color: var(--muted); padding: 0 4px; margin-top: -6px; }
+.rc-prev-empty { display: flex; flex-direction: column; gap: 4px; }
+.rc-moved { display: flex; flex-direction: column; gap: 8px; }
+.rc-moved-row strong { color: var(--blue-2); font-size: 13.5px; }
+.rc-moved-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rc-batch-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.rc-batch-item { display: flex; align-items: center; gap: 10px; font-size: 12.5px; padding: 6px 9px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; flex-wrap: wrap; }
+.rc-batch-item span { min-width: 52px; color: var(--text-2); font-weight: 600; }
+.rc-batch-item a { color: var(--blue-2); word-break: break-all; }
+.rc-batch-summary { flex-basis: 100%; width: 100%; font-size: 12px; color: var(--text-2); line-height: 1.5; white-space: normal; }
+.rc-batch-warn { flex-basis: 100%; width: 100%; font-size: 12px; color: var(--gold-2); line-height: 1.45; white-space: normal; }
+
+.rc-joins { margin: 12px 0; }
+.rc-join { padding: 12px 0; border-top: 1px solid var(--line, #8994a333); font-size: 13px; line-height: 1.65; }
+.rc-join .rc-row { gap: 10px; flex-wrap: wrap; margin-bottom: 3px; }
+.rc-join-lines { margin: 5px 0; padding-left: 12px; border-left: 2px solid #7196bb; overflow-wrap: anywhere; }
+.rc-join button.linkbtn { padding: 4px 0; }
