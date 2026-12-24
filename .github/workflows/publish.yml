@@ -1,0 +1,30 @@
+name: Publish the reviewed v0.3.0 snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'copilot3-host/dsh-ai-video-commentary'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+      - name: Copy only the reviewed files without importing old history
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-files)" = .github/workflows/publish.yml
+          git fetch --no-tags --depth=1 https://github.com/xushuokang5-prog/dsh-ai-video-commentary.git 52324d2f2a118ce5aa2d7ae7ab66159486b4754a
+          test "$(git rev-parse 'FETCH_HEAD^{tree}')" = 68f3f3b8b7ae2dde14902bdeda2efb6f2877cca9
+          git checkout FETCH_HEAD -- .
+          sed -i -e 's|xushuokang5-prog/dsh-ai-video-commentary|copilot3-host/dsh-ai-video-commentary|' -e 's|\*\*需要 AI 解说\*\*时把|**需要 AI 解说**时，先启动工作台，在「3 六步流水线」点击「＋ 增加 / 管理模型」，填入自己的 API 地址、密钥和模型 ID。画面识别需要支持图片的 API，剧情理解和脚本生成也可以使用已登录的本机 CLI。保存后点「检测模型」。\n\n如果希望手动配置，把|' -e 's|修改配置后重启并刷新网页。|手动编辑配置文件后重启并刷新网页。|' README.md
+          sed -i -e 's|\*\*三个模型共用一个兼容接口和密钥。\*\*|示例配置中的三个模型共用一个兼容接口和密钥。在「＋ 增加 / 管理模型」中添加的模型可以分别设置接口和密钥。|' -e 's|若服务商只提供其他协议或需混用不同厂商|若服务商只提供其他协议|' docs/SETUP.md
+          sed -i -e 's|dsh-local/dsh-ai-video-commentary|copilot3-host/dsh-ai-video-commentary|' -e 's|本地管线，LLM 走 DSH 本地网关。|本机处理视频，使用自己的模型接口或本机 CLI。|' lib/client.js
+          git add README.md docs/SETUP.md lib/client.js
+          git rm .github/workflows/publish.yml
+          test "$(git write-tree)" = b7cccdd97d47dd3a1d42e63e15d0c06c8d550805
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish AI video commentary v0.3.0 with model management and setup guide"
+          git push origin HEAD:main
